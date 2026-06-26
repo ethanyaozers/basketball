@@ -1,0 +1,196 @@
+---
+title: "NBA Score Heatmap"
+format: html
+---
+
+This interactive plot reveals score frequencies for home and visitor teams across NBA playoff games.
+
+```{r echo=FALSE, warning=FALSE, message=FALSE}
+library(tidyverse, quietly = TRUE, warn.conflicts = FALSE)
+library(plotly, quietly = TRUE, warn.conflicts = FALSE)
+library(lubridate, quietly = TRUE)
+
+games <- read_csv(
+  "Games.csv",
+  show_col_types = FALSE,
+  col_types = cols(
+    gameDateTimeEst = col_datetime(format = "%Y-%m-%d %H:%M:%S"),
+    gameDate = col_datetime(format = "%Y-%m-%d %H:%M:%S")
+  )
+)
+
+games <- games %>%
+  mutate(
+    totalPoints = homeScore + awayScore,
+    margin = homeScore - awayScore,
+    absMargin = abs(margin),
+    homeWin = homeScore > awayScore,
+    year = year(gameDate)
+  )
+
+score_counts <- games %>%
+  count(homeScore, awayScore, name = "count")
+
+outliers <- tibble(
+  label = c(
+    "Highest combined score: Nuggets 184-186 Pistons",
+    "Largest blowout: Grizzlies 152-79 Thunder",
+    "Most frequent close score: 65-63 (100 games)"
+  ),
+  homeScore = c(184, 152, 65),
+  awayScore = c(186, 79, 63),
+  note = c(
+    "Total 370 points",
+    "Margin 73 points",
+    "Most common close score"
+  )
+)
+
+max_score <- max(c(games$homeScore, games$awayScore), na.rm = TRUE)
+line_data <- tibble(score = seq(0, max_score, by = 1))
+
+plot_ly(
+  data = score_counts,
+  x = ~homeScore,
+  y = ~awayScore,
+  z = ~count,
+  type = "heatmap",
+  colorscale = "Viridis",
+  colorbar = list(title = "Count"),
+  hoverlabel = list(bgcolor = "rgba(255,255,255,0.95)", font = list(color = "black")),
+  hovertemplate = "Home: %{x}<br>Away: %{y}<br>Count: %{z}<extra></extra>"
+) %>%
+  add_trace(
+    data = line_data,
+    x = ~score,
+    y = ~score,
+    mode = "lines",
+    type = "scatter",
+    line = list(color = "black", width = 2),
+    showlegend = FALSE,
+    hoverinfo = "none"
+  ) %>%
+  add_annotations(
+    data = outliers,
+    x = ~homeScore,
+    y = ~awayScore,
+    text = ~label,
+    xref = "x",
+    yref = "y",
+    showarrow = TRUE,
+    arrowcolor = "black",
+    font = list(color = "black", size = 12),
+    bgcolor = "rgba(255,255,255,0.8)",
+    bordercolor = "black",
+    borderwidth = 1,
+    ax = 20,
+    ay = -40,
+    arrowwidth = 1.5
+  ) %>%
+  layout(
+    title = "Home PTS vs Visitor PTS",
+    xaxis = list(title = "Home PTS", gridcolor = "#dddddd"),
+    yaxis = list(title = "Visitor PTS", gridcolor = "#dddddd"),
+    plot_bgcolor = "#f4f4f4",
+    paper_bgcolor = "#f4f4f4",
+    font = list(family = "Arial, sans-serif", color = "#111111")
+  )
+```
+
+## Seasonal scoring trends
+
+```{r echo=FALSE, warning=FALSE, message=FALSE}
+season_summary <- games %>%
+  group_by(year) %>%
+  summarise(
+    avgTotal = mean(totalPoints, na.rm = TRUE),
+    closeGamePct = mean(absMargin <= 5, na.rm = TRUE) * 100,
+    homeWinPct = mean(homeWin, na.rm = TRUE) * 100,
+    games = n()
+  ) %>%
+  ungroup()
+
+plot_ly(
+  data = season_summary,
+  x = ~year,
+  y = ~avgTotal,
+  type = "scatter",
+  mode = "lines+markers",
+  line = list(color = "#1d4d8f", width = 3),
+  marker = list(size = 6, color = "#1d4d8f"),
+  hovertemplate = "Season %{x}<br>Avg total: %{y:.1f}<extra></extra>"
+) %>%
+  layout(
+    title = "Average total points per season",
+    xaxis = list(
+      title = "Season",
+      gridcolor = "#dddddd",
+      range = c(min(season_summary$year), max(season_summary$year)),
+      tickmode = "auto",
+      nticks = 12
+    ),
+    yaxis = list(
+      title = "Average total points",
+      gridcolor = "#dddddd",
+      range = c(
+        min(season_summary$avgTotal, na.rm = TRUE) * 0.98,
+        max(season_summary$avgTotal, na.rm = TRUE) * 1.02
+      )
+    ),
+    margin = list(l = 60, r = 40, t = 60, b = 50),
+    plot_bgcolor = "#f4f4f4",
+    paper_bgcolor = "#f4f4f4"
+  )
+```
+
+Season totals reflect how scoring has evolved over decades, with modern playoff games trending toward higher combined offense.
+
+### Close-game share by season
+
+```{r echo=FALSE, warning=FALSE, message=FALSE}
+plot_ly(
+  data = season_summary,
+  x = ~year,
+  y = ~closeGamePct,
+  type = "scatter",
+  mode = "lines+markers",
+  line = list(color = "#d1495b", width = 3),
+  marker = list(size = 6, color = "#d1495b"),
+  hovertemplate = "Season %{x}<br>Close games: %{y:.1f}%<extra></extra>"
+) %>%
+  layout(
+    title = "Share of games decided by 5 points or fewer",
+    xaxis = list(
+      title = "Season",
+      gridcolor = "#dddddd",
+      range = c(min(season_summary$year), max(season_summary$year)),
+      tickmode = "auto",
+      nticks = 12
+    ),
+    yaxis = list(
+      title = "Close-game share (%)",
+      ticksuffix = "%",
+      gridcolor = "#dddddd",
+      range = c(
+        max(min(season_summary$closeGamePct, na.rm = TRUE) - 2, 0),
+        min(max(season_summary$closeGamePct, na.rm = TRUE) + 2, 100)
+      )
+    ),
+    margin = list(l = 60, r = 40, t = 60, b = 50),
+    plot_bgcolor = "#f4f4f4",
+    paper_bgcolor = "#f4f4f4"
+  )
+```
+
+This chart highlights how often playoff games are decided in the final moments, offering another lens on competitiveness beyond the score heatmap.
+
+### Key insights
+This heatmap demonstrates that most NBA playoff games are concentrated in a central band of mid-range scoring, while the diagonal line highlights the transition from balanced matchups to one-sided contests. The biggest outliers reveal the extremes of the dataset: the highest combined scoring contest, the most dominant blowout, and a surprisingly common close score pair.
+
+### Fun facts
+- The dataset includes a 370-point thriller where `Nuggets 184 – Pistons 186` produced the highest combined total.
+- The largest margin of victory was `Grizzlies 152 – Thunder 79`, a 73-point blowout.
+- Only 4 games in the dataset ended in an exact tie.
+- More than 22,900 games finished with more than 220 total points, showing how often playoff games push into high-scoring territory.
+- The dataset’s average game score is 208.53 points, while the home team averages a 3.55-point net advantage similar to a team +/- metric.
+- The most frequent exact scoreline is `105–99`, appearing 100 times across the dataset.

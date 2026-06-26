@@ -1,0 +1,18 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: NBA Score Analytics
+  navbar:
+    title: NBA Analytics
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Score Heatmap
+        href: Games.qmd
+  favicon: large.png
+
+format:
+  html:
+    css: styles.scss

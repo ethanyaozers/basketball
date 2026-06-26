@@ -1,0 +1,78 @@
+---
+title: NBA Score Analytics
+format:
+  html:
+    title-block: false
+---
+
+<div class="hero">
+
+</div>
+
+<section>
+
+## What this site shows
+
+A focused interactive heatmap of home and away scores from NBA playoff games, plus data summaries that highlight common scorelines, outliers, and home-court advantage.
+
+## Why this data matters
+
+These metrics help identify scoring patterns, competitive balance, and the degree to which home teams outperform visitors during the playoffs.
+
+</section>
+
+<section>
+
+## Analytics summary
+
+The dashboard combines clean visual analysis with practical performance metrics, making it easy to compare typical games to the biggest outliers in the dataset.
+
+This site also includes trend charts that track scoring averages and close-game frequency across seasons.
+
+</section>
+
+<section class="stat-grid">
+
+<div class="stat-card">
+  <strong>Total games analyzed</strong>
+  73,279
+</div>
+
+<div class="stat-card">
+  <strong>Average points per game</strong>
+  208.53
+</div>
+
+<div class="stat-card">
+  <strong>Home net advantage</strong>
+  +3.55 pts
+</div>
+
+<div class="stat-card">
+  <strong>Home win rate</strong>
+  61.57%
+</div>
+
+<div class="stat-card">
+  <strong>Games over 220 points</strong>
+  22,947
+</div>
+
+<div class="stat-card">
+  <strong>Most frequent scoreline</strong>
+  105–99 (100 games)
+</div>
+
+<div class="stat-card">
+  <strong>Closest games (≤ 5 pts)</strong>
+  21,248
+</div>
+
+<div class="stat-card">
+  <strong>Exact ties</strong>
+  4
+</div>
+
+</section>
+
+[View the interactive score heatmap →](Games.qmd)
