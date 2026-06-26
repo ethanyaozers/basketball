@@ -1,0 +1,37 @@
+[
+  {
+    "objectID": "index.html#what-this-site-shows",
+    "href": "index.html#what-this-site-shows",
+    "title": "NBA Score Analytics",
+    "section": "What this site shows",
+    "text": "What this site shows\nA focused interactive heatmap of home and away scores from NBA playoff games, plus data summaries that highlight common scorelines, outliers, and home-court advantage."
+  },
+  {
+    "objectID": "index.html#why-this-data-matters",
+    "href": "index.html#why-this-data-matters",
+    "title": "NBA Score Analytics",
+    "section": "Why this data matters",
+    "text": "Why this data matters\nThese metrics help identify scoring patterns, competitive balance, and the degree to which home teams outperform visitors during the playoffs."
+  },
+  {
+    "objectID": "index.html#analytics-summary",
+    "href": "index.html#analytics-summary",
+    "title": "NBA Score Analytics",
+    "section": "Analytics summary",
+    "text": "Analytics summary\nThe dashboard combines clean visual analysis with practical performance metrics, making it easy to compare typical games to the biggest outliers in the dataset.\nThis site also includes trend charts that track scoring averages and close-game frequency across seasons."
+  },
+  {
+    "objectID": "Games.html",
+    "href": "Games.html",
+    "title": "NBA Score Heatmap",
+    "section": "",
+    "text": "This interactive plot reveals score frequencies for home and visitor teams across NBA playoff games."
+  },
+  {
+    "objectID": "Games.html#seasonal-scoring-trends",
+    "href": "Games.html#seasonal-scoring-trends",
+    "title": "NBA Score Heatmap",
+    "section": "Seasonal scoring trends",
+    "text": "Seasonal scoring trends\n\n\n\n\n\n\nSeason totals reflect how scoring has evolved over decades, with modern playoff games trending toward higher combined offense.\n\nClose-game share by season\n\n\n\n\n\n\nThis chart highlights how often playoff games are decided in the final moments, offering another lens on competitiveness beyond the score heatmap.\n\n\nKey insights\nThis heatmap demonstrates that most NBA playoff games are concentrated in a central band of mid-range scoring, while the diagonal line highlights the transition from balanced matchups to one-sided contests. The biggest outliers reveal the extremes of the dataset: the highest combined scoring contest, the most dominant blowout, and a surprisingly common close score pair.\n\n\nFun facts\n\nThe dataset includes a 370-point thriller where Nuggets 184 – Pistons 186 produced the highest combined total.\nThe largest margin of victory was Grizzlies 152 – Thunder 79, a 73-point blowout.\nOnly 4 games in the dataset ended in an exact tie.\nMore than 22,900 games finished with more than 220 total points, showing how often playoff games push into high-scoring territory.\nThe dataset’s average game score is 208.53 points, while the home team averages a 3.55-point net advantage similar to a team +/- metric.\nThe most frequent exact scoreline is 105–99, appearing 100 times across the dataset."
+  }
+]
